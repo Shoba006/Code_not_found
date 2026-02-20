@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Manager Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f4f6f9;
+        }
+
+        .navbar {
+            background: #2c3e50;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar button {
+            background: white;
+            color: #2c3e50;
+            border: none;
+            padding: 8px 15px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #2c3e50;
+            color: white;
+        }
+
+        .status-approved {
+            color: green;
+            font-weight: bold;
+        }
+
+        .status-pending {
+            color: orange;
+            font-weight: bold;
+        }
+
+        .status-rejected {
+            color: red;
+            font-weight: bold;
+        }
+
+        .approve-btn {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 6px 10px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <h2>Manager Dashboard</h2>
+    <button onclick="logout()">Logout</button>
+</div>
+
+<div class="container">
+    <div class="card">
+        <h2>Employee Workload & Leave Status</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Emp Name</th>
+                    <th>Emp ID</th>
+                    <th>No. of Tasks</th>
+                    <th>Leave From</th>
+                    <th>Leave To</th>
+                    <th>Leave Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="employeeTable"></tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+
+    // Fake Employee Data
+    let employees = [
+        { name: "Rahul Sharma", id: "EMP102", tasks: 4, leaveFrom: "25 Feb 2026", leaveTo: "27 Feb 2026", leaveStatus: "Pending" },
+        { name: "Ananya Verma", id: "EMP103", tasks: 6, leaveFrom: "-", leaveTo: "-", leaveStatus: "-" },
+        { name: "Karan Mehta", id: "EMP104", tasks: 3, leaveFrom: "28 Feb 2026", leaveTo: "02 Mar 2026", leaveStatus: "Pending" },
+        { name: "Sneha Iyer", id: "EMP105", tasks: 5, leaveFrom: "-", leaveTo: "-", leaveStatus: "-" },
+        { name: "Amit Joshi", id: "EMP106", tasks: 2, leaveFrom: "01 Mar 2026", leaveTo: "03 Mar 2026", leaveStatus: "Approved" }
+    ];
+
+    const employeeTable = document.getElementById("employeeTable");
+
+    function loadEmployees() {
+        employeeTable.innerHTML = "";
+
+        employees.forEach((emp, index) => {
+
+            let statusClass = "";
+            if (emp.leaveStatus === "Approved") statusClass = "status-approved";
+            if (emp.leaveStatus === "Pending") statusClass = "status-pending";
+            if (emp.leaveStatus === "Rejected") statusClass = "status-rejected";
+
+            const row = document.createElement("tr");
+
+            row.innerHTML = `
+                <td>${emp.name}</td>
+                <td>${emp.id}</td>
+                <td>${emp.tasks}</td>
+                <td>${emp.leaveFrom}</td>
+                <td>${emp.leaveTo}</td>
+                <td class="${statusClass}">${emp.leaveStatus}</td>
+                <td>
+                    ${emp.leaveStatus === "Pending" ? 
+                        `<button class="approve-btn" onclick="approveLeave(${index})">Approve</button>` 
+                        : "-"
+                    }
+                </td>
+            `;
+
+            employeeTable.appendChild(row);
+        });
+    }
+
+    function approveLeave(index) {
+        let employee = employees[index];
+
+        // Reassign tasks if employee taking leave
+        if (employee.tasks > 0) {
+            employees.forEach(emp => {
+                if (emp.id !== employee.id && emp.tasks < 5) {
+                    emp.tasks += 1;
+                }
+            });
+        }
+
+        employee.tasks = 0;
+        employee.leaveStatus = "Approved";
+
+        alert("Leave Approved & Tasks Reassigned to employees with less than 5 tasks.");
+
+        loadEmployees();
+    }
+
+    function logout() {
+        window.location.href = "index.html";
+    }
+
+    loadEmployees();
+
+</script>
+
+</body>
+</html>

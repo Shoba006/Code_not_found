@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Employee Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f5f7fa;
+        }
+
+        .navbar {
+            background: #2c3e50;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar button {
+            background: white;
+            color: #2c3e50;
+            border: none;
+            padding: 8px 15px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .container {
+            padding: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #2c3e50;
+        }
+
+        .task-card {
+            background: #f4f6f9;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+
+        .task-card h3 {
+            margin: 0 0 5px 0;
+        }
+
+        .leave-form input, .leave-form button {
+            padding: 8px;
+            margin: 5px 10px 5px 0;
+        }
+
+        .leave-form button {
+            background: #2c3e50;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background: #2c3e50;
+            color: white;
+        }
+
+        .status-approved {
+            color: green;
+            font-weight: bold;
+        }
+
+        .status-pending {
+            color: orange;
+            font-weight: bold;
+        }
+
+        .status-rejected {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <h2>Employee Dashboard</h2>
+    <button onclick="logout()">Logout</button>
+</div>
+
+<div class="container">
+
+    <!-- Employee Info -->
+    <div class="card">
+        <h2>Employee Details</h2>
+        <p><strong>Name:</strong> Rahul Sharma</p>
+        <p><strong>Employee ID:</strong> EMP102</p>
+        <p><strong>Department:</strong> Software Development</p>
+    </div>
+
+    <!-- Tasks Section -->
+    <div class="card">
+        <h2>My Tasks</h2>
+        <div id="taskContainer"></div>
+    </div>
+
+    <!-- Leave Application -->
+    <div class="card">
+        <h2>Apply for Leave</h2>
+        <div class="leave-form">
+            From: <input type="date" id="fromDate">
+            To: <input type="date" id="toDate">
+            <button onclick="applyLeave()">Apply</button>
+        </div>
+    </div>
+
+    <!-- Leave History -->
+    <div class="card">
+        <h2>Leave History</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>From</th>
+                    <th>To</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody id="leaveHistoryTable"></tbody>
+        </table>
+    </div>
+
+</div>
+
+<script>
+
+    // Fake Task Data
+    const tasks = [
+        { title: "Develop Login Module UI", priority: "High", deadline: "25 Feb 2026" },
+        { title: "Fix Database Connectivity Bug", priority: "Medium", deadline: "28 Feb 2026" },
+        { title: "Prepare Monthly Performance Report", priority: "Low", deadline: "5 Mar 2026" },
+        { title: "API Integration Testing", priority: "Medium", deadline: "3 Mar 2026" }
+    ];
+
+    const taskContainer = document.getElementById("taskContainer");
+
+    tasks.forEach(task => {
+        const taskCard = document.createElement("div");
+        taskCard.classList.add("task-card");
+        taskCard.innerHTML = `
+            <h3>${task.title}</h3>
+            <p><strong>Priority:</strong> ${task.priority}</p>
+            <p><strong>Deadline:</strong> ${task.deadline}</p>
+        `;
+        taskContainer.appendChild(taskCard);
+    });
+
+
+    // Fake Leave History Data
+    let leaveHistory = [
+        { from: "05 Jan 2026", to: "07 Jan 2026", status: "Approved" },
+        { from: "18 Feb 2026", to: "20 Feb 2026", status: "Pending" },
+        { from: "12 Dec 2025", to: "15 Dec 2025", status: "Rejected" }
+    ];
+
+    const leaveHistoryTable = document.getElementById("leaveHistoryTable");
+
+    function loadLeaveHistory() {
+        leaveHistoryTable.innerHTML = "";
+        leaveHistory.forEach(leave => {
+            const row = document.createElement("tr");
+
+            let statusClass = "";
+            if (leave.status === "Approved") statusClass = "status-approved";
+            if (leave.status === "Pending") statusClass = "status-pending";
+            if (leave.status === "Rejected") statusClass = "status-rejected";
+
+            row.innerHTML = `
+                <td>${leave.from}</td>
+                <td>${leave.to}</td>
+                <td class="${statusClass}">${leave.status}</td>
+            `;
+
+            leaveHistoryTable.appendChild(row);
+        });
+    }
+
+    loadLeaveHistory();
+
+
+    function applyLeave() {
+        const from = document.getElementById("fromDate").value;
+        const to = document.getElementById("toDate").value;
+
+        if (!from || !to) {
+            alert("Please select both dates.");
+            return;
+        }
+
+        leaveHistory.push({
+            from: from,
+            to: to,
+            status: "Pending"
+        });
+
+        loadLeaveHistory();
+        alert("Leave Applied Successfully!");
+    }
+
+    function logout() {
+        window.location.href = "index.html";
+    }
+
+</script>
+
+</body>
+</html>

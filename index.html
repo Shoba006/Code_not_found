@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Smart Leave System - Login</title>
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:#f4f6f9;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.login-box{
+    width:350px;
+    padding:30px;
+    background:white;
+    border-radius:10px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+}
+
+h2{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+input, select{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    background:#007bff;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+.error{
+    color:red;
+    font-size:13px;
+    text-align:center;
+}
+</style>
+</head>
+<body>
+
+<div class="login-box">
+<h2>Smart Leave System</h2>
+
+<form onsubmit="return login()">
+<select id="role" required>
+<option value="">Select Role</option>
+<option value="manager">Manager</option>
+<option value="employee">Employee</option>
+</select>
+
+<input type="email" id="email" placeholder="Email" required>
+<input type="password" id="password" placeholder="Password" required>
+
+<button type="submit">Login</button>
+<div id="error" class="error"></div>
+</form>
+</div>
+
+<script>
+function login(){
+    const role=document.getElementById("role").value;
+    const email=document.getElementById("email").value;
+    const password=document.getElementById("password").value;
+
+    if(role==="manager" && email==="manager@gmail.com" && password==="1234"){
+        localStorage.setItem("role","manager");
+        window.location.href="manager.html";
+        return false;
+    }
+
+    if(role==="employee"){
+        localStorage.setItem("role","employee");
+        window.location.href="employee.html";
+        return false;
+    }
+
+    document.getElementById("error").innerText="Invalid credentials!";
+    return false;
+}
+</script>
+
+</body>
+</html>
